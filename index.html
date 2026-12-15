@@ -62,39 +62,71 @@
     <p class="meta">Son güncelleme: 2026 · Uygulama Kimliği: <code>com.nurres41.bicaydaha</code></p>
 
     <p>
-      <strong>Bi' Çay Daha!</strong> reklamsız ve izlemesiz bir mobil bulmaca oyunudur.
-      Gizliliğinize saygı duyuyoruz: bu uygulama <strong>ad, e-posta, konum, telefon numarası veya reklam kimliği gibi hiçbir kişisel veri toplamaz ve üçüncü taraflarla paylaşmaz.</strong>
+      <strong>Bi' Çay Daha!</strong> reklamsız ve takip SDK'sı içermeyen bir mobil bulmaca oyunudur.
+      Uygulamayı hesap oluşturmadan ve hiçbir sunucuya veri göndermeden tamamen çevrimdışı oynayabilirsiniz.
     </p>
 
-    <h2>1. Toplanmayan Veriler</h2>
+    <h2>1. Reklam, Analitik ve İzleme Yoktur</h2>
     <ul>
-      <li>Kişisel kimlik bilgileri (ad-soyad, e-posta, telefon, kesin konum vb.) <strong>toplanmaz</strong>.</li>
-      <li>Analitik, reklam, cihaz izleme (IDFA) veya üçüncü taraf pazarlama SDK'ları <strong>kullanılmaz</strong>.</li>
-      <li>Mikrofon, kamera, fotoğraf arşivi veya rehber erişimi <strong>istenmez</strong>.</li>
+      <li>Reklam ağı, analitik servisi, cihaz reklam kimliği (IDFA) veya üçüncü taraf takip SDK'sı <strong>bulunmaz</strong>.</li>
+      <li>Ad-soyad, e-posta, telefon numarası, kesin konum, kamera, mikrofon, fotoğraf arşivi veya rehber erişimi <strong>istenmez</strong>.</li>
+      <li>Kullanıcı verileri üçüncü taraflara satılmaz veya pazarlama amacıyla paylaşılmaz.</li>
     </ul>
 
-    <h2>2. Cihaz İçi Kayıt</h2>
+    <h2>2. Cihaz İçi Yerel Saklama</h2>
     <p>
-      Yüksek skorunuz, kariyer bahşiş toplamınız, günlük vardiya seriniz, seçtiğiniz il plakası, isteğe bağlı takma adınız,
-      açtığınız tepsi temaları ve ses/titreşim tercihleriniz cihazınızda yerel olarak (<code>AsyncStorage</code>) saklanır.
-      Uygulamayı cihazınızdan sildiğinizde yerel veriler otomatik olarak temizlenir.
+      Yüksek skorunuz, kariyer bahşiş toplamınız, rozetleriniz, günlük vardiya seriniz, seçtiğiniz tepsi teması,
+      ses/titreşim tercihleriniz, isteğe bağlı yerel takma adınız, 81 İl Çay Ligi katılım tercihiniz ve
+      cihazınızda yerel olarak üretilen kalıcı bir kurulum/cihaz anahtarı (<code>deviceId</code>) cihazınızda
+      <code>AsyncStorage</code> içinde saklanır.
+    </p>
+    <p>
+      Uygulamayı cihazınızdan sildiğinizde bu yerel kayıtların tamamı cihazdan kaldırılır.
     </p>
 
-    <h2>3. 81 İl Çay Ligi (İsteğe Bağlı Günlük Sıralama)</h2>
+    <h2>3. 81 İl Çay Ligi (İsteğe Bağlı Canlı Sıralama)</h2>
     <p>
-      Canlı lig özelliği etkin olduğunda, yalnızca günlük 81 il toplamını hesaplayabilmek amacıyla rastgele üretilmiş anonim bir cihaz anahtarı,
-      seçtiğiniz il plakası (01–81), isteğe bağlı takma adınız ve o günkü oyun puanınız sıralama sunucusuna iletilir. Bu kayıtlar kimliğinizle eşleştirilmez
-      ve yalnızca günlük şehir sıralaması için kullanılır.
+      <strong>81 İl Çay Ligi'ne katılım tamamen isteğe bağlıdır (açık onay gerektirir).</strong>
+      Oyun içindeki 81 İl Çay Ligi ekranından açıkça bir il (01–81) seçmediğiniz sürece sunucuya cihaz anahtarı,
+      takma ad, il plakası veya oyun puanı gönderilmez. Katılmadan önce yalnızca o güne ait genel il sıralaması
+      (yalnızca tarih bilgisi ile) görüntülenebilir.
+    </p>
+    <p>
+      Açıkça bir il seçerek lige katıldığınızda, <strong>yalnızca katılımdan sonra tamamladığınız vardiyalar</strong> için
+      aşağıdaki veriler günlük 81 il toplamını ve günlük Türkiye yüzdelik dilimini hesaplamak amacıyla sunucuya gönderilir:
+    </p>
+    <ul>
+      <li>Yerel olarak üretilen kalıcı kurulum/cihaz anahtarı (<code>deviceId</code> — aynı gün içindeki kayıtları tekilleştirmek için)</li>
+      <li>Seçtiğiniz il plakası (<code>01–81</code>)</li>
+      <li>İsteğe bağlı takma adınız (girilmemişse varsayılan <code>Çaycı</code>)</li>
+      <li>O vardiyada kazandığınız oyun içi bahşiş puanı</li>
+    </ul>
+    <p>
+      Katılım öncesi oynadığınız vardiyalar geriye dönük olarak sunucuya gönderilmez.
     </p>
 
-    <h2>4. Çocukların Gizliliği</h2>
+    <h2>4. Barındırma ve Veri İşleme (Supabase)</h2>
     <p>
-      Uygulama kişisel veri toplamadığı ve reklam/izleyici içermediği için her yaş grubu (4+) için güvenlidir.
+      İsteğe bağlı 81 İl Çay Ligi verileri, veri barındırma ve veritabanı altyapısı sağlayan <strong>Supabase</strong>
+      üzerinde barındırılır ve yalnızca günlük il sıralaması ile yüzdelik dilim hesaplaması amacıyla işlenir.
     </p>
 
-    <h2>5. İletişim ve Destek</h2>
+    <h2>5. Katılım İznini Geri Çekme ve Veri Silme Talebi</h2>
+    <ul>
+      <li><strong>İzni geri çekme:</strong> Uygulama içinde <strong>81 İl Çay Ligi → Ligden ayrıl</strong> seçeneğini kullanarak katılım izninizi istediğiniz zaman geri çekebilirsiniz. Ayrıldığınızda gelecekteki vardiyalarınız için sunucuya hiçbir veri gönderilmez; kariyeriniz, rozetleriniz ve yüksek skorlarınız cihazınızda korunur.</li>
+      <li><strong>Sunucudaki verilerin silinmesi:</strong> Ligden ayrılmak gelecekteki veri gönderimini durdurur ancak daha önce sunucuya iletilmiş günlük sıralama kayıtlarını otomatik olarak silmez. Daha önce gönderilmiş kayıtların silinmesini talep etmek için <a href="mailto:nurionurkurtulus@gmail.com">nurionurkurtulus@gmail.com</a> adresine seçtiğiniz il plakası, yaklaşık oynama tarihleri ve varsa takma adınızla birlikte e-posta gönderebilirsiniz.</li>
+    </ul>
+
+    <h2>6. Veri Saklama</h2>
     <p>
-      Gizlilik politikası veya oyunla ilgili destek talepleriniz için bize ulaşabilirsiniz:
+      Yerel oyun kayıtları, siz uygulamayı cihazınızdan silene kadar cihazınızda saklanır.
+      İsteğe bağlı canlı lig kayıtları, Supabase veritabanında günlük sıralama işlevi için tutulur ve şu an otomatik bir
+      sunucu silme süresi tanımlı değildir; silme talepleri destek e-postası üzerinden işlenir.
+    </p>
+
+    <h2>7. İletişim ve Destek</h2>
+    <p>
+      Gizlilik politikası, veri silme talepleri veya oyunla ilgili destek için bize ulaşabilirsiniz:
       <a href="mailto:nurionurkurtulus@gmail.com">nurionurkurtulus@gmail.com</a> ·
       <a href="https://github.com/nurres41/bicaydaha-privacy/issues">Destek Sayfası</a>.
     </p>
@@ -105,29 +137,66 @@
     <p class="meta">Last updated: 2026 · Bundle ID: <code>com.nurres41.bicaydaha</code></p>
 
     <p>
-      <strong>Bi' Çay Daha!</strong> is an ad-free, tracker-free puzzle game.
-      We do <strong>not</strong> collect personal identity information, location data, or advertising identifiers,
-      and we never sell or share data with third parties.
+      <strong>Bi' Çay Daha!</strong> is an ad-free puzzle game with no tracking or analytics SDKs.
+      You can play completely offline with no account or sign-in required.
     </p>
 
-    <h2>1. Data We Do Not Collect</h2>
+    <h2>1. No Ads, Analytics, or Tracking</h2>
     <ul>
-      <li>No personal details (name, email, phone, precise location) are collected.</li>
-      <li>No third-party analytics, advertising, or tracking SDKs are included.</li>
-      <li>No microphone, camera, contacts, or photo library permissions are requested.</li>
+      <li>No advertising networks, analytics SDKs, IDFA tracking, or third-party marketing SDKs are included.</li>
+      <li>No personal contact details (name, email, phone), precise location, camera, microphone, photos, or contacts permissions are requested.</li>
+      <li>User data is never sold or shared for advertising or cross-app tracking.</li>
     </ul>
 
-    <h2>2. Local Storage &amp; Optional Daily City League</h2>
+    <h2>2. Local On-Device Storage</h2>
     <p>
-      Game progress, unlocked tray themes, and audio/haptic preferences are stored locally on your device.
-      When the live daily 81-City Tea League is enabled, only a randomly generated anonymous device key, your chosen Turkish province plate (01–81),
-      an optional nickname, and your daily game score are sent to compute daily city totals. No personal identity is attached.
+      Game progress (high scores, career tips, badges, daily streak, tray theme, audio/haptic settings), your optional local nickname,
+      your 81-City Tea League opt-in preference, and a locally generated persistent installation identifier (<code>deviceId</code>)
+      are stored locally on your device using <code>AsyncStorage</code>. Deleting the app removes all local data from your device.
     </p>
 
-    <h2>3. Contact &amp; Support</h2>
+    <h2>3. Optional 81-City Tea League</h2>
     <p>
-      For privacy questions or support, please contact us at
-      <a href="mailto:nurionurkurtulus@gmail.com">nurionurkurtulus@gmail.com</a> or via
+      <strong>Participation in the live 81-City Tea League is strictly optional (explicit opt-in).</strong>
+      Until you explicitly select a Turkish province (01–81) inside the league screen, no installation key, nickname, province plate,
+      or game score is transmitted to the server. Before opting in, you may view public daily city totals (queried using only the calendar date).
+    </p>
+    <p>
+      After you explicitly select a province, <strong>only shifts completed after opting in</strong> send the following data
+      to calculate daily 81-city totals and daily ranking percentiles:
+    </p>
+    <ul>
+      <li>Locally generated persistent installation/device key (<code>deviceId</code>, used to deduplicate daily records)</li>
+      <li>Your chosen province plate (<code>01–81</code>)</li>
+      <li>Your optional nickname (defaults to <code>Çaycı</code> if left blank)</li>
+      <li>The in-game tip score earned in that shift</li>
+    </ul>
+    <p>
+      Shifts played prior to opting in are never retroactively submitted.
+    </p>
+
+    <h2>4. Hosting and Data Processing (Supabase)</h2>
+    <p>
+      Optional live league records are hosted and processed on <strong>Supabase</strong> (managed PostgreSQL &amp; API infrastructure)
+      solely to provide the daily city leaderboard functionality.
+    </p>
+
+    <h2>5. Withdrawing Consent &amp; Deletion Requests</h2>
+    <ul>
+      <li><strong>Withdraw consent:</strong> You can leave the league at any time via <strong>81 İl Çay Ligi → Ligden ayrıl</strong>. Leaving immediately stops all future score transmissions while preserving your local career progress, badges, and high scores.</li>
+      <li><strong>Server data deletion:</strong> Leaving the league stops future submissions but does not automatically delete previously submitted server records. To request deletion of previously submitted records, email <a href="mailto:nurionurkurtulus@gmail.com">nurionurkurtulus@gmail.com</a> with your chosen province plate, approximate play dates, and optional nickname (if used).</li>
+    </ul>
+
+    <h2>6. Data Retention</h2>
+    <p>
+      Local data remains on your device until you uninstall the app. Server-side daily league entries remain stored in Supabase
+      for leaderboard functionality and do not currently have an automated server-side expiry schedule; deletion requests are handled via support email.
+    </p>
+
+    <h2>7. Contact &amp; Support</h2>
+    <p>
+      For privacy questions, data deletion requests, or app support, please contact
+      <a href="mailto:nurionurkurtulus@gmail.com">nurionurkurtulus@gmail.com</a> or visit
       <a href="https://github.com/nurres41/bicaydaha-privacy/issues">our support page</a>.
     </p>
   </main>

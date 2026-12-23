@@ -105,6 +105,15 @@
       Katılım öncesi oynadığınız vardiyalar geriye dönük olarak sunucuya gönderilmez.
     </p>
 
+    <h3>Canlı 1v1 Çay Kapışması (İsteğe Bağlı)</h3>
+    <p>
+      <strong>Aynı Telefonda</strong> kapışma modu tamamen çevrimdışı çalışır ve sunucuya hiçbir veri göndermez.
+      <strong>Canlı 1v1 Oda</strong> modunu seçip 4 haneli bir oda kurduğunuzda veya bir odaya katıldığınızda,
+      yalnızca o maçı senkronize etmek için takma adınız, cihaz anahtarınız (<code>deviceId</code>),
+      anlık maç skorunuz/seriniz ve seçtiğiniz hazır kahvehane tepkileri geçici olarak Supabase üzerinden paylaşılır.
+      Canlı düello odaları 2 saat işlem yapılmadığında sunucudan otomatik olarak silinir.
+    </p>
+
     <h2>4. Barındırma ve Veri İşleme (Supabase)</h2>
     <p>
       İsteğe bağlı 81 İl Çay Ligi verileri, veri barındırma ve veritabanı altyapısı sağlayan <strong>Supabase</strong>
@@ -173,6 +182,14 @@
     </ul>
     <p>
       Shifts played prior to opting in are never retroactively submitted.
+    </p>
+
+    <h3>Optional Live 1v1 Tea Duel</h3>
+    <p>
+      <strong>Pass &amp; Play</strong> mode runs 100% offline with zero network transmission.
+      If you choose to create or join a 4-digit <strong>Live 1v1 Room</strong>, only your chosen nickname,
+      local installation key (<code>deviceId</code>), live match score/streak, and preset in-game reactions are
+      temporarily exchanged via Supabase to synchronize the match. Live duel rooms are automatically deleted after 2 hours of inactivity.
     </p>
 
     <h2>4. Hosting and Data Processing (Supabase)</h2>

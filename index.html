@@ -75,10 +75,10 @@
 
     <h2>2. Cihaz İçi Yerel Saklama</h2>
     <p>
-      Yüksek skorunuz, kariyer bahşiş toplamınız, rozetleriniz, günlük vardiya seriniz, seçtiğiniz tepsi teması,
-      ses/titreşim tercihleriniz, isteğe bağlı yerel takma adınız, 81 İl Çay Ligi katılım tercihiniz ve
-      cihazınızda yerel olarak üretilen kalıcı bir kurulum/cihaz anahtarı (<code>deviceId</code>) cihazınızda
-      <code>AsyncStorage</code> içinde saklanır.
+      Yüksek skorunuz, kariyer bahşiş toplamınız, rozetleriniz, günlük vardiya seriniz, Düello Puanı ve
+      Düello Ligi istatistikleriniz, seçtiğiniz tepsi teması, ses/titreşim/dil tercihleriniz, isteğe bağlı yerel
+      takma adınız, 81 İl Çay Ligi katılım tercihiniz ve cihazınızda yerel olarak üretilen kalıcı bir kurulum/cihaz
+      anahtarı (<code>deviceId</code>) cihazınızda <code>AsyncStorage</code> içinde saklanır.
     </p>
     <p>
       Uygulamayı cihazınızdan sildiğinizde bu yerel kayıtların tamamı cihazdan kaldırılır.
@@ -105,19 +105,28 @@
       Katılım öncesi oynadığınız vardiyalar geriye dönük olarak sunucuya gönderilmez.
     </p>
 
-    <h3>Canlı 1v1 Çay Kapışması (İsteğe Bağlı)</h3>
+    <h3>Çay Düellosu — Dereceli Rastgele Maç, Canlı 1v1 Oda ve Yan Yana (İsteğe Bağlı)</h3>
     <p>
-      <strong>Aynı Telefonda</strong> kapışma modu tamamen çevrimdışı çalışır ve sunucuya hiçbir veri göndermez.
-      <strong>Canlı 1v1 Oda</strong> modunu seçip 4 haneli bir oda kurduğunuzda veya bir odaya katıldığınızda,
-      yalnızca o maçı senkronize etmek için takma adınız, cihaz anahtarınız (<code>deviceId</code>),
-      anlık maç skorunuz/seriniz ve seçtiğiniz hazır kahvehane tepkileri geçici olarak Supabase üzerinden paylaşılır.
-      Canlı düello odaları 2 saat işlem yapılmadığında sunucudan otomatik olarak silinir.
+      <strong>Yan Yana (Aynı Telefonda)</strong> modu tamamen çevrimdışı çalışır ve sunucuya hiçbir veri göndermez.
+      <strong>Oda Kodu (Canlı 1v1)</strong> modunda 4 haneli bir oda kurduğunuzda veya katıldığınızda, yalnızca o maçı
+      senkronize etmek için takma adınız, cihaz anahtarınız (<code>deviceId</code>), anlık maç skorunuz/seriniz ve
+      hazır kahvehane tepkileri geçici olarak Supabase üzerinden paylaşılır. Canlı düello odaları 2 saat işlem
+      yapılmadığında sunucudan otomatik olarak silinir.
+    </p>
+    <p>
+      <strong>Rastgele (Dereceli Hızlı Düello)</strong> modunu başlattığınızda, seviyene denk canlı rakip aramak için
+      takma adınız, cihaz anahtarınız (<code>deviceId</code>) ve Düello Puanınız geçici eşleştirme kuyruğuna iletilir.
+      Tamamladığınız dereceli maçların (₺40 ve üzeri) skor zaman çizelgesi (takma ad, Düello Puanı, maç içi skor
+      adımları ve yalnızca 81 İl Ligi'ne zaten katılmışsanız seçili il plakası; katılmadıysanız plaka gönderilmez),
+      başka oyuncuların canlı kuyrukta beklemeden eşleşebilmesi için Supabase'de saklanabilir. Sunucu bu havuzda
+      yalnızca en güncel 250 maç kaydını otomatik olarak tutar ve daha eski kayıtları siler. İnternet yokken
+      dereceli düello tamamen cihaz içi simüle rakiplerle çevrimdışı oynanabilir.
     </p>
 
     <h2>4. Barındırma ve Veri İşleme (Supabase)</h2>
     <p>
-      İsteğe bağlı 81 İl Çay Ligi verileri, veri barındırma ve veritabanı altyapısı sağlayan <strong>Supabase</strong>
-      üzerinde barındırılır ve yalnızca günlük il sıralaması ile yüzdelik dilim hesaplaması amacıyla işlenir.
+      İsteğe bağlı 81 İl Çay Ligi ve çevrimiçi Çay Düellosu verileri, veri barındırma ve veritabanı altyapısı sağlayan
+      <strong>Supabase</strong> üzerinde barındırılır ve yalnızca sıralama, eşleştirme ve maç senkronizasyonu amacıyla işlenir.
     </p>
 
     <h2>5. Katılım İznini Geri Çekme ve Veri Silme Talebi</h2>
@@ -159,9 +168,10 @@
 
     <h2>2. Local On-Device Storage</h2>
     <p>
-      Game progress (high scores, career tips, badges, daily streak, tray theme, audio/haptic settings), your optional local nickname,
-      your 81-City Tea League opt-in preference, and a locally generated persistent installation identifier (<code>deviceId</code>)
-      are stored locally on your device using <code>AsyncStorage</code>. Deleting the app removes all local data from your device.
+      Game progress (high scores, career tips, badges, daily streak, Duel Rating &amp; Duel Rank stats, tray theme,
+      audio/haptic/language settings), your optional local nickname, your 81-City Tea League opt-in preference, and a
+      locally generated persistent installation identifier (<code>deviceId</code>) are stored locally on your device
+      using <code>AsyncStorage</code>. Deleting the app removes all local data from your device.
     </p>
 
     <h2>3. Optional 81-City Tea League</h2>
@@ -184,18 +194,26 @@
       Shifts played prior to opting in are never retroactively submitted.
     </p>
 
-    <h3>Optional Live 1v1 Tea Duel</h3>
+    <h3>Optional Tea Duel — Ranked Quick Match, Live 1v1 Rooms &amp; Pass &amp; Play</h3>
     <p>
-      <strong>Pass &amp; Play</strong> mode runs 100% offline with zero network transmission.
-      If you choose to create or join a 4-digit <strong>Live 1v1 Room</strong>, only your chosen nickname,
+      <strong>Pass &amp; Play (Local)</strong> mode runs 100% offline with zero network transmission.
+      If you create or join a 4-digit <strong>Live 1v1 Room</strong>, only your chosen nickname,
       local installation key (<code>deviceId</code>), live match score/streak, and preset in-game reactions are
       temporarily exchanged via Supabase to synchronize the match. Live duel rooms are automatically deleted after 2 hours of inactivity.
+    </p>
+    <p>
+      If you start a <strong>Ranked Quick Match</strong>, your chosen nickname, installation key (<code>deviceId</code>),
+      and Duel Rating are sent to the temporary matchmaking queue to pair you with a live opponent. Completed ranked
+      matches (₺40+ score) may also save a match score timeline (nickname, Duel Rating, score progression points, and
+      province plate only if you have already opted into the 81-City Tea League; otherwise omitted) in Supabase so other
+      players can match quickly without waiting. The server automatically trims this pool to keep only the latest 250
+      match timelines. When offline, Ranked Quick Match runs locally with zero network transmission.
     </p>
 
     <h2>4. Hosting and Data Processing (Supabase)</h2>
     <p>
-      Optional live league records are hosted and processed on <strong>Supabase</strong> (managed PostgreSQL &amp; API infrastructure)
-      solely to provide the daily city leaderboard functionality.
+      Optional live league and online Tea Duel records are hosted and processed on <strong>Supabase</strong> (managed
+      PostgreSQL &amp; API infrastructure) solely to provide leaderboard, matchmaking, and live match synchronization functionality.
     </p>
 
     <h2>5. Withdrawing Consent &amp; Deletion Requests</h2>
